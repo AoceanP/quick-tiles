@@ -270,6 +270,7 @@ class QuickTilesPanel extends PluginPanel
 					plugin.getClientThread().invoke(() -> plugin.renameGroup(name, input.toString()));
 				}
 			}));
+			menu.add(lookMenu(name));
 			menu.add(item("Delete group, keep its tiles", () ->
 				plugin.getClientThread().invoke(() -> plugin.deleteGroup(name, false))));
 			menu.add(item("Delete group and its tiles...", () ->
@@ -605,6 +606,46 @@ class QuickTilesPanel extends PluginPanel
 			});
 		}
 		return button;
+	}
+
+	/**
+	 * WHAT: The group menu's "Look" submenu: style, fill opacity and border width for this group.
+	 * WHY: Each group can look different; "Default" goes back to the Appearance settings.
+	 * PRE: Swing thread. name is a group's name.
+	 * POST: Nothing until an item is picked; then the change is made on the client thread.
+	 * RETURN: the submenu
+	 * THROWS: Nothing.
+	 */
+	private JMenu lookMenu(String name)
+	{
+		JMenu look = new JMenu("Look");
+		JMenu style = new JMenu("Style");
+		style.add(item("Default", () -> plugin.getClientThread().invoke(() -> plugin.setGroupStyle(name, null))));
+		for (QuickTilesConfig.TileStyle s : QuickTilesConfig.TileStyle.values())
+		{
+			style.add(item(s.toString(), () -> plugin.getClientThread().invoke(() -> plugin.setGroupStyle(name, s))));
+		}
+		JMenu opacity = new JMenu("Fill opacity");
+		opacity.add(item("Default", () -> plugin.getClientThread().invoke(() -> plugin.setGroupOpacity(name, null))));
+		String[] opacityNames = {"See-through", "Light", "Half", "Strong", "Solid"};
+		int[] opacityValues = {20, 50, 110, 170, 255};
+		for (int i = 0; i < opacityNames.length; i++)
+		{
+			int value = opacityValues[i];
+			opacity.add(item(opacityNames[i] + " (" + value + ")", () ->
+				plugin.getClientThread().invoke(() -> plugin.setGroupOpacity(name, value))));
+		}
+		JMenu border = new JMenu("Border width");
+		border.add(item("Default", () -> plugin.getClientThread().invoke(() -> plugin.setGroupBorder(name, null))));
+		for (int w = 1; w <= 6; w++)
+		{
+			int width = w;
+			border.add(item(String.valueOf(w), () -> plugin.getClientThread().invoke(() -> plugin.setGroupBorder(name, width))));
+		}
+		look.add(style);
+		look.add(opacity);
+		look.add(border);
+		return look;
 	}
 
 	private static JMenuItem item(String text, Runnable action)

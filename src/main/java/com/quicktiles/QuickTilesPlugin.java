@@ -1078,6 +1078,48 @@ public class QuickTilesPlugin extends Plugin
 		}
 	}
 
+	/**
+	 * WHAT: Changes a group's own style, fill opacity or border width (null for the default).
+	 * WHY: The sidebar's group menu; each group can look different.
+	 * PRE: Client thread. name is a group's name.
+	 * POST: The look is saved and the sidebar redrawn.
+	 * RETURN: Nothing.
+	 * THROWS: Nothing.
+	 */
+	void setGroupStyle(String name, @Nullable QuickTilesConfig.TileStyle style)
+	{
+		groups.setStyle(name, style);
+		saveGroups();
+		refreshPanel();
+	}
+
+	void setGroupOpacity(String name, @Nullable Integer opacity)
+	{
+		groups.setOpacity(name, opacity);
+		saveGroups();
+		refreshPanel();
+	}
+
+	void setGroupBorder(String name, @Nullable Integer border)
+	{
+		groups.setBorder(name, border);
+		saveGroups();
+		refreshPanel();
+	}
+
+	/**
+	 * WHAT: The groups, for the overlay to read each group's look.
+	 * WHY: The overlay draws each tile in its group's style.
+	 * PRE: Client thread.
+	 * POST: Nothing changes.
+	 * RETURN: the groups
+	 * THROWS: Nothing.
+	 */
+	TileGroups getGroups()
+	{
+		return groups;
+	}
+
 	void setGroupHidden(@Nullable String name, boolean hidden)
 	{
 		groups.setHidden(name, hidden);

@@ -224,11 +224,18 @@ class QuickTilesOverlay extends Overlay
 			return;
 		}
 		Color colour = tile.getColor() == null ? config.colour1() : tile.getColor();
+		// Each group can have its own style, opacity and border; otherwise the Appearance settings.
+		TileGroups groups = plugin.getGroups();
+		int border = groups.borderOf(tile.getGroup(), config.borderWidth());
+		if (border != config.borderWidth())
+		{
+			stroke = new BasicStroke(border);
+		}
 
 		Polygon poly = Perspective.getCanvasTilePoly(client, lp);
 		if (poly != null)
 		{
-			switch (config.style())
+			switch (groups.styleOf(tile.getGroup(), config.style()))
 			{
 				case BORDER:
 					OverlayUtil.renderPolygon(graphics, poly, colour, new Color(0, 0, 0, 0), stroke);
@@ -238,7 +245,7 @@ class QuickTilesOverlay extends Overlay
 					break;
 				default:
 					Color fill = new Color(colour.getRed(), colour.getGreen(), colour.getBlue(),
-						Math.min(config.fillOpacity(), colour.getAlpha()));
+						Math.min(groups.opacityOf(tile.getGroup(), config.fillOpacity()), colour.getAlpha()));
 					OverlayUtil.renderPolygon(graphics, poly, colour, fill, stroke);
 					break;
 			}

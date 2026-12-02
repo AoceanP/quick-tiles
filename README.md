@@ -32,7 +32,7 @@ Right-click works exactly as before. Change any key in the sidebar (click **Chan
 Click the Quick Tiles button in the sidebar to see:
 
 - **Colour:** your 8 colours. Click one to mark in it.
-- **Groups:** put tiles in named groups, e.g. one per boss. Click the dot to show or hide a group, click its name to put new tiles in it, and right-click it to rename, export or delete it. Each group shows how many tiles it has, and how many are around you.
+- **Groups:** put tiles in named groups, e.g. one per boss. Click the dot to show or hide a group, click its name to put new tiles in it, and right-click it to rename, export or delete it, or to give it its own **Look**: a style (fill, border only or corners), fill opacity and border width, so a boss's safe tiles can be filled while its path is just corners. Each group shows how many tiles it has, and how many are around you.
 - **Undo, Redo, Export and Import.** Export lets you pick: tiles around you, one group, or an area you choose with the area shortcut.
 - **Hotkeys:** every shortcut, with a **Change** button.
 

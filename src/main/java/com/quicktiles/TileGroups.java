@@ -46,6 +46,10 @@ final class TileGroups
 	{
 		String name;
 		boolean hidden;
+		// The group's own look; null uses the plugin's Appearance settings.
+		QuickTilesConfig.TileStyle style;
+		Integer opacity;
+		Integer border;
 
 		Group()
 		{
@@ -81,6 +85,7 @@ final class TileGroups
 				{
 					Group copy = new Group(name);
 					copy.hidden = g.hidden;
+					copyLook(g, copy);
 					groups.add(copy);
 				}
 			}
@@ -104,6 +109,7 @@ final class TileGroups
 		{
 			Group copy = new Group(g.name);
 			copy.hidden = g.hidden;
+			copyLook(g, copy);
 			saved.groups.add(copy);
 		}
 		saved.ungroupedHidden = ungroupedHidden;
@@ -250,6 +256,82 @@ final class TileGroups
 	/**
 	 * "Vorkath" or "Ungrouped".
 	 */
+	/**
+	 * WHAT: Copies a group's own look (style, opacity, border), keeping values in range.
+	 * WHY: Shared by loading and saving; a hand-edited save can't set a border of 50.
+	 * PRE: from and to are not null.
+	 * POST: to has from's look.
+	 * RETURN: Nothing.
+	 * THROWS: Nothing.
+	 */
+	private static void copyLook(Group from, Group to)
+	{
+		to.style = from.style;
+		to.opacity = from.opacity == null ? null : Math.max(0, Math.min(255, from.opacity));
+		to.border = from.border == null ? null : Math.max(1, Math.min(6, from.border));
+	}
+
+	/**
+	 * WHAT: Sets a group's own style, fill opacity or border width; null goes back to the default.
+	 * WHY: Each group can look different, e.g. a boss's safe tiles filled and its path as corners.
+	 * PRE: name is a group's name.
+	 * POST: The group's look changes; nothing happens for an unknown group.
+	 * RETURN: Nothing.
+	 * THROWS: Nothing.
+	 */
+	void setStyle(String name, @Nullable QuickTilesConfig.TileStyle style)
+	{
+		Group g = find(name);
+		if (g != null)
+		{
+			g.style = style;
+		}
+	}
+
+	void setOpacity(String name, @Nullable Integer opacity)
+	{
+		Group g = find(name);
+		if (g != null)
+		{
+			g.opacity = opacity == null ? null : Math.max(0, Math.min(255, opacity));
+		}
+	}
+
+	void setBorder(String name, @Nullable Integer border)
+	{
+		Group g = find(name);
+		if (g != null)
+		{
+			g.border = border == null ? null : Math.max(1, Math.min(6, border));
+		}
+	}
+
+	/**
+	 * WHAT: How a group's tiles are drawn: its own style, or the default.
+	 * WHY: Read by the overlay for every tile.
+	 * PRE: key is a group key or name ("" or null for ungrouped).
+	 * POST: Nothing changes.
+	 * RETURN: the style, never null
+	 * THROWS: Nothing.
+	 */
+	QuickTilesConfig.TileStyle styleOf(@Nullable String key, QuickTilesConfig.TileStyle fallback)
+	{
+		Group g = find(key);
+		return g == null || g.style == null ? fallback : g.style;
+	}
+
+	int opacityOf(@Nullable String key, int fallback)
+	{
+		Group g = find(key);
+		return g == null || g.opacity == null ? fallback : g.opacity;
+	}
+
+	int borderOf(@Nullable String key, int fallback)
+	{
+		Group g = find(key);
+		return g == null || g.border == null ? fallback : g.border;
+	}
+
 	static String display(@Nullable String name)
 	{
 		return name == null ? UNGROUPED : name;

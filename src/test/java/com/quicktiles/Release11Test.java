@@ -333,4 +333,27 @@ public class Release11Test
 		assertEquals(8, QuickTilesPlugin.hotkeys().length);
 		assertEquals("Not set", QuickTilesPanel.keyText(Keybind.NOT_SET));
 	}
+
+	@Test
+	public void eachGroupCanHaveItsOwnLook()
+	{
+		TileGroups groups = new TileGroups();
+		groups.add("Vorkath");
+		QuickTilesConfig.TileStyle fill = QuickTilesConfig.TileStyle.FILLED;
+		assertEquals(fill, groups.styleOf("vorkath", fill));
+		groups.setStyle("Vorkath", QuickTilesConfig.TileStyle.CORNERS);
+		groups.setOpacity("Vorkath", 999);
+		groups.setBorder("Vorkath", 0);
+		assertEquals("found by key, whatever the case", QuickTilesConfig.TileStyle.CORNERS, groups.styleOf("vorkath", fill));
+		assertEquals("kept in range", 255, groups.opacityOf("vorkath", 50));
+		assertEquals(1, groups.borderOf("vorkath", 2));
+		assertEquals("ungrouped tiles use the defaults", 50, groups.opacityOf("", 50));
+
+		TileGroups loaded = new TileGroups();
+		loaded.load(RuneLiteAPI.GSON.fromJson(RuneLiteAPI.GSON.toJson(groups.export()), TileGroups.Saved.class));
+		assertEquals("saved and loaded", QuickTilesConfig.TileStyle.CORNERS, loaded.styleOf("Vorkath", fill));
+		assertEquals(1, loaded.borderOf("Vorkath", 2));
+		groups.setStyle("Vorkath", null);
+		assertEquals("back to the default", fill, groups.styleOf("Vorkath", fill));
+	}
 }
