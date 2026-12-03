@@ -76,3 +76,7 @@ Exports use the same format as Ground Markers, so tile packs shared on the wiki 
 **Patterns:** Export > *A pattern around you* copies the tiles within 10 tiles of you as a shape, relative to where you stand. Stand anywhere else (another spot, another instance, or a friend's game) and click **Import** to paste the same shape around you. Colours, labels, notes and groups come along.
 
 Tiles are saved in your RuneLite profile, per map region, and work inside instances.
+
+## Support
+
+These plugins are free and always will be. If one has added something to your game and you'd like to say thanks, you can leave a tip on [Ko-fi](https://ko-fi.com/aoceanp). Prefer crypto? Message me on Discord: `quantumcat9875`. Tips are never expected, and they don't unlock anything.
